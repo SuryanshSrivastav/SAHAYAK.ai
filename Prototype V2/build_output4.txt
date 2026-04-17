@@ -1,0 +1,349 @@
+﻿.\gradlew.bat : 
+WARNING: A restricted 
+method in 
+java.lang.System has 
+been called
+At line:1 char:1
++ .\gradlew.bat 
+assembleDebug 
+--no-daemon 2>&1 | 
+Out-File -Encoding utf 
+...
++ ~~~~~~~~~~~~~~~~~~~~~
+~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo     
+         : NotSpecifi  
+  ed: (WARNING: A re   
+ st...has been call    
+ed:String) [], Rem    
+oteException
+    + FullyQualifiedEr 
+   rorId : NativeComm  
+  andError
+ 
+WARNING: 
+java.lang.System::load 
+has been called by net.
+rubygrapefruit.platform
+.internal.NativeLibrary
+Loader in an unnamed 
+module (file:/C:/Users/
+Suryansh%20Srivastava/.
+gradle/wrapper/dists/gr
+adle-8.11.1-bin/bpt9gzt
+eqjrbo1mjrsomdt32c/grad
+le-8.11.1/lib/native-pl
+atform-0.22-milestone-2
+6.jar)
+WARNING: Use --enable-n
+ative-access=ALL-UNNAME
+D to avoid a warning 
+for callers in this 
+module
+WARNING: Restricted 
+methods will be 
+blocked in a future 
+release unless native 
+access is enabled
+
+To honour the JVM settings for this build a single-use Daemon process will be forked. For more on this, please refer to https://docs.gradle.org/8.11.1/userguide/gradle_daemon.html#sec:disabling_the_daemon in the Gradle documentation.
+Daemon will be stopped at the end of the build 
+Checking the license for package Android SDK Platform 36 in C:\Users\Suryansh Srivastava\AppData\Local\Android\Sdk\licenses
+License for package Android SDK Platform 36 accepted.
+Preparing "Install Android SDK Platform 36 (revision 2)".
+"Install Android SDK Platform 36 (revision 2)" ready.
+Installing Android SDK Platform 36 in C:\Users\Suryansh Srivastava\AppData\Local\Android\Sdk\platforms\android-36
+"Install Android SDK Platform 36 (revision 2)" complete.
+"Install Android SDK Platform 36 (revision 2)" finished.
+> Task :app:preBuild UP-TO-DATE
+> Task :app:preDebugBuild UP-TO-DATE
+> Task :app:mergeDebugNativeDebugMetadata NO-SOURCE
+> Task :app:checkKotlinGradlePluginConfigurationErrors SKIPPED
+> Task :app:generateDebugResValues UP-TO-DATE
+> Task :app:checkDebugAarMetadata
+> Task :app:mapDebugSourceSetPaths UP-TO-DATE
+> Task :app:generateDebugResources
+> Task :app:packageDebugResources
+> Task :app:mergeDebugResources
+> Task :app:createDebugCompatibleScreenManifests
+> Task :app:extractDeepLinksDebug
+> Task :app:parseDebugLocalResources
+
+> Task :app:processDebugMainManifest
+[org.tensorflow:tensorflow-lite:2.13.0] C:\Users\Suryansh Srivastava\.gradle\caches\8.11.1\transforms\bd6d6a786268764f2dca667b2b28dc73\transformed\tensorflow-lite-2.13.0\AndroidManifest.xml Warning:
+	Namespace 'org.tensorflow.lite' is used in multiple modules and/or libraries: org.tensorflow:tensorflow-lite:2.13.0, org.tensorflow:tensorflow-lite-api:2.13.0. Please ensure that all modules and libraries have a unique namespace. For more information, See https://developer.android.com/studio/build/configure-app-module#set-namespace
+[org.tensorflow:tensorflow-lite-support:0.4.4] C:\Users\Suryansh Srivastava\.gradle\caches\8.11.1\transforms\703627f97d3179644b8d3948a49ac1c4\transformed\tensorflow-lite-support-0.4.4\AndroidManifest.xml Warning:
+	Namespace 'org.tensorflow.lite.support' is used in multiple modules and/or libraries: org.tensorflow:tensorflow-lite-support:0.4.4, org.tensorflow:tensorflow-lite-support-api:0.4.4. Please ensure that all modules and libraries have a unique namespace. For more information, See https://developer.android.com/studio/build/configure-app-module#set-namespace
+D:\Sample\app\src\main\AndroidManifest.xml:5:5-7:32 Warning:
+	uses-permission#android.permission.PACKAGE_USAGE_STATS was tagged at AndroidManifest.xml:5 to replace another declaration but no other declaration present
+
+> Task :app:processDebugManifest
+> Task :app:javaPreCompileDebug
+> Task :app:mergeDebugShaders
+> Task :app:compileDebugShaders NO-SOURCE
+> Task :app:generateDebugAssets UP-TO-DATE
+> Task :app:mergeDebugAssets
+> Task :app:processDebugManifestForPackage
+> Task :app:compressDebugAssets
+> Task :app:processDebugResources
+> Task :app:checkDebugDuplicateClasses
+> Task :app:desugarDebugFileDependencies
+
+> Task :app:compileDebugKotlin FAILED
+e: file:///D:/Sample/ap
+p/src/main/java/com/hac
+kathon/mindguard/UsageD
+ataCollector.kt:85:20 
+Unresolved reference 
+'nextEvent'.
+e: file:///D:/Sample/ap
+p/src/main/java/com/hac
+kathon/mindguard/ui/the
+me/Color.kt:3:17 
+Unresolved reference 
+'compose'.
+e: file:///D:/Sample/ap
+p/src/main/java/com/hac
+kathon/mindguard/ui/the
+me/Color.kt:5:16 
+Unresolved reference 
+'Color'.
+e: file:///D:/Sample/ap
+p/src/main/java/com/hac
+kathon/mindguard/ui/the
+me/Color.kt:6:20 
+Unresolved reference 
+'Color'.
+e: file:///D:/Sample/ap
+p/src/main/java/com/hac
+kathon/mindguard/ui/the
+me/Color.kt:7:14 
+Unresolved reference 
+'Color'.
+e: file:///D:/Sample/ap
+p/src/main/java/com/hac
+kathon/mindguard/ui/the
+me/Color.kt:9:16 
+Unresolved reference 
+'Color'.
+e: file:///D:/Sample/ap
+p/src/main/java/com/hac
+kathon/mindguard/ui/the
+me/Color.kt:10:20 
+Unresolved reference 
+'Color'.
+e: file:///D:/Sample/ap
+p/src/main/java/com/hac
+kathon/mindguard/ui/the
+me/Color.kt:11:14 
+Unresolved reference 
+'Color'.
+e: file:///D:/Sample/ap
+p/src/main/java/com/hac
+kathon/mindguard/ui/the
+me/Theme.kt:5:17 
+Unresolved reference 
+'compose'.
+e: file:///D:/Sample/ap
+p/src/main/java/com/hac
+kathon/mindguard/ui/the
+me/Theme.kt:6:17 
+Unresolved reference 
+'compose'.
+e: file:///D:/Sample/ap
+p/src/main/java/com/hac
+kathon/mindguard/ui/the
+me/Theme.kt:7:17 
+Unresolved reference 
+'compose'.
+e: file:///D:/Sample/ap
+p/src/main/java/com/hac
+kathon/mindguard/ui/the
+me/Theme.kt:8:17 
+Unresolved reference 
+'compose'.
+e: file:///D:/Sample/ap
+p/src/main/java/com/hac
+kathon/mindguard/ui/the
+me/Theme.kt:9:17 
+Unresolved reference 
+'compose'.
+e: file:///D:/Sample/ap
+p/src/main/java/com/hac
+kathon/mindguard/ui/the
+me/Theme.kt:10:17 
+Unresolved reference 
+'compose'.
+e: file:///D:/Sample/ap
+p/src/main/java/com/hac
+kathon/mindguard/ui/the
+me/Theme.kt:11:17 
+Unresolved reference 
+'compose'.
+e: file:///D:/Sample/ap
+p/src/main/java/com/hac
+kathon/mindguard/ui/the
+me/Theme.kt:12:17 
+Unresolved reference 
+'compose'.
+e: file:///D:/Sample/ap
+p/src/main/java/com/hac
+kathon/mindguard/ui/the
+me/Theme.kt:14:31 
+Unresolved reference 
+'darkColorScheme'.
+e: file:///D:/Sample/ap
+p/src/main/java/com/hac
+kathon/mindguard/ui/the
+me/Theme.kt:20:32 
+Unresolved reference 
+'lightColorScheme'.
+e: file:///D:/Sample/ap
+p/src/main/java/com/hac
+kathon/mindguard/ui/the
+me/Theme.kt:36:2 
+Unresolved reference 
+'Composable'.
+e: file:///D:/Sample/ap
+p/src/main/java/com/hac
+kathon/mindguard/ui/the
+me/Theme.kt:38:26 
+Unresolved reference 
+'isSystemInDarkTheme'.
+e: file:///D:/Sample/ap
+p/src/main/java/com/hac
+kathon/mindguard/ui/the
+me/Theme.kt:41:15 
+Unresolved reference 
+'Composable'.
+e: file:///D:/Sample/ap
+p/src/main/java/com/hac
+kathon/mindguard/ui/the
+me/Theme.kt:45:27 
+Unresolved reference 
+'LocalContext'.
+e: file:///D:/Sample/ap
+p/src/main/java/com/hac
+kathon/mindguard/ui/the
+me/Theme.kt:46:28 
+Unresolved reference 'd
+ynamicDarkColorScheme'.
+e: file:///D:/Sample/ap
+p/src/main/java/com/hac
+kathon/mindguard/ui/the
+me/Theme.kt:46:65 
+Unresolved reference 'd
+ynamicLightColorScheme'
+.
+e: file:///D:/Sample/ap
+p/src/main/java/com/hac
+kathon/mindguard/ui/the
+me/Theme.kt:53:5 
+Unresolved reference 
+'MaterialTheme'.
+e: file:///D:/Sample/ap
+p/src/main/java/com/hac
+kathon/mindguard/ui/the
+me/Type.kt:3:17 
+Unresolved reference 
+'compose'.
+e: file:///D:/Sample/ap
+p/src/main/java/com/hac
+kathon/mindguard/ui/the
+me/Type.kt:4:17 
+Unresolved reference 
+'compose'.
+e: file:///D:/Sample/ap
+p/src/main/java/com/hac
+kathon/mindguard/ui/the
+me/Type.kt:5:17 
+Unresolved reference 
+'compose'.
+e: file:///D:/Sample/ap
+p/src/main/java/com/hac
+kathon/mindguard/ui/the
+me/Type.kt:6:17 
+Unresolved reference 
+'compose'.
+e: file:///D:/Sample/ap
+p/src/main/java/com/hac
+kathon/mindguard/ui/the
+me/Type.kt:7:17 
+Unresolved reference 
+'compose'.
+e: file:///D:/Sample/ap
+p/src/main/java/com/hac
+kathon/mindguard/ui/the
+me/Type.kt:10:18 
+Unresolved reference 
+'Typography'.
+e: file:///D:/Sample/ap
+p/src/main/java/com/hac
+kathon/mindguard/ui/the
+me/Type.kt:11:17 
+Unresolved reference 
+'TextStyle'.
+e: file:///D:/Sample/ap
+p/src/main/java/com/hac
+kathon/mindguard/ui/the
+me/Type.kt:12:22 
+Unresolved reference 
+'FontFamily'.
+e: file:///D:/Sample/ap
+p/src/main/java/com/hac
+kathon/mindguard/ui/the
+me/Type.kt:13:22 
+Unresolved reference 
+'FontWeight'.
+e: file:///D:/Sample/ap
+p/src/main/java/com/hac
+kathon/mindguard/ui/the
+me/Type.kt:14:23 
+Unresolved reference 
+'sp'.
+e: file:///D:/Sample/ap
+p/src/main/java/com/hac
+kathon/mindguard/ui/the
+me/Type.kt:15:25 
+Unresolved reference 
+'sp'.
+e: file:///D:/Sample/ap
+p/src/main/java/com/hac
+kathon/mindguard/ui/the
+me/Type.kt:16:29 
+Unresolved reference 
+'sp'.
+
+> Task :app:mergeExtDexDebug
+
+FAILURE: Build failed 
+with an exception.
+
+* What went wrong:
+Execution failed for 
+task ':app:compileDebug
+Kotlin'.
+> A failure occurred 
+while executing org.jet
+brains.kotlin.compilerR
+unner.GradleCompilerRun
+nerWithWorkers$GradleKo
+tlinCompilerWorkAction
+   > Compilation 
+error. See log for 
+more details
+
+* Try:
+> Run with 
+--stacktrace option to 
+get the stack trace.
+> Run with --info or 
+--debug option to get 
+more log output.
+> Run with --scan to 
+get full insights.
+> Get more help at http
+s://help.gradle.org.
+
+BUILD FAILED in 49s
+21 actionable tasks: 19 executed, 2 up-to-date

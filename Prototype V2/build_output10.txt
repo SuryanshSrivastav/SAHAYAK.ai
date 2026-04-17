@@ -1,0 +1,110 @@
+﻿.\gradlew.bat : 
+WARNING: A restricted 
+method in 
+java.lang.System has 
+been called
+At line:1 char:160
++ ... 
+/error_debug.txt; 
+.\gradlew.bat 
+installDebug 
+--no-daemon 2>&1 | 
+Out-F ...
++                      
+ ~~~~~~~~~~~~~~~~~~~~~~
+~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo     
+         : 
+NotSpecified: (WAR    
+NING: A rest...has bee 
+   n called:String) 
+[], R    emoteException
+    + 
+FullyQualifiedErrorI   
+ d : NativeCommandError
+ 
+WARNING: 
+java.lang.System::load 
+has been called by net.
+rubygrapefruit.platform
+.internal.NativeLibrary
+Loader in an unnamed 
+module (file:/C:/Users/
+Suryansh%20Srivastava/.
+gradle/wrapper/dists/gr
+adle-8.11.1-bin/bpt9gzt
+eqjrbo1mjrsomdt32c/grad
+le-8.11.1/lib/native-pl
+atform-0.22-milestone-2
+6.jar)
+WARNING: Use --enable-n
+ative-access=ALL-UNNAME
+D to avoid a warning 
+for callers in this 
+module
+WARNING: Restricted 
+methods will be 
+blocked in a future 
+release unless native 
+access is enabled
+
+To honour the JVM settings for this build a single-use Daemon process will be forked. For more on this, please refer to https://docs.gradle.org/8.11.1/userguide/gradle_daemon.html#sec:disabling_the_daemon in the Gradle documentation.
+Daemon will be stopped at the end of the build 
+> Task :app:checkKotlinGradlePluginConfigurationErrors SKIPPED
+> Task :app:preBuild UP-TO-DATE
+> Task :app:preDebugBuild UP-TO-DATE
+
+> Task :app:checkDebugAarMetadata FAILED
+FAILURE: Build failed 
+with an exception.
+
+* What went wrong:
+Execution failed for 
+task ':app:checkDebugAa
+rMetadata'.
+> Could not resolve 
+all files for 
+configuration ':app:deb
+ugRuntimeClasspath'.
+   > Could not find com
+.google.android.gms:pla
+y-services-tflite-java:
+16.2.0.
+     Searched in the 
+following locations:
+       - https://dl.goo
+gle.com/dl/android/mave
+n2/com/google/android/g
+ms/play-services-tflite
+-java/16.2.0/play-servi
+ces-tflite-java-16.2.0.
+pom
+       - https://repo.m
+aven.apache.org/maven2/
+com/google/android/gms/
+play-services-tflite-ja
+va/16.2.0/play-services
+-tflite-java-16.2.0.pom
+       - https://jitpac
+k.io/com/google/android
+/gms/play-services-tfli
+te-java/16.2.0/play-ser
+vices-tflite-java-16.2.
+0.pom
+     Required by:
+         project :app
+
+* Try:
+> Run with 
+--stacktrace option to 
+get the stack trace.
+> Run with --info or 
+--debug option to get 
+more log output.
+> Run with --scan to 
+get full insights.
+> Get more help at http
+s://help.gradle.org.
+
+BUILD FAILED in 16s
+1 actionable task: 1 executed

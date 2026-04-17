@@ -1,0 +1,697 @@
+﻿.\gradlew.bat : 
+WARNING: A restricted 
+method in 
+java.lang.System has 
+been called
+At line:1 char:1
++ .\gradlew.bat tasks 
+--stacktrace 
+--no-daemon > 
+gradle_error.txt 2>&1
++ ~~~~~~~~~~~~~~~~~~~~~
+~~~~~~~~~~~~~~~~~~~~~~~
+~~~~~~~~~~~~~~~~~~~~~~~
+~
+    + CategoryInfo     
+         : NotSpecifi  
+  ed: (WARNING: A re   
+ st...has been call    
+ed:String) [], Rem    
+oteException
+    + FullyQualifiedEr 
+   rorId : NativeComm  
+  andError
+ 
+WARNING: 
+java.lang.System::load 
+has been called by net.
+rubygrapefruit.platform
+.internal.NativeLibrary
+Loader in an unnamed 
+module (file:/C:/Users/
+Suryansh%20Srivastava/.
+gradle/wrapper/dists/gr
+adle-7.3.1-bin/b47edjwz
+5j48avzx8xp2zpcd3/gradl
+e-7.3.1/lib/native-plat
+form-0.22-milestone-21.
+jar)
+WARNING: Use --enable-n
+ative-access=ALL-UNNAME
+D to avoid a warning 
+for callers in this 
+module
+WARNING: Restricted 
+methods will be 
+blocked in a future 
+release unless native 
+access is enabled
+
+To honour the JVM settings for this build a single-use Daemon process will be forked. See https://docs.gradle.org/7.3.1/userguide/gradle_daemon.html#sec:disabling_the_daemon.
+Daemon will be stopped at the end of the build 
+
+FAILURE: Build failed 
+with an exception.
+
+* What went wrong:
+Using dependency 
+catalogs requires the 
+activation of the 
+matching feature 
+preview.
+See the documentation 
+at https://docs.gradle.
+org/7.3.1/userguide/pla
+tforms.html#sub:central
+-declaration-of-depende
+ncies
+
+* Try:
+> Run with --info or 
+--debug option to get 
+more log output.
+> Run with --scan to 
+get full insights.
+
+* Exception is:
+org.gradle.api.InvalidU
+serCodeException: 
+Using dependency 
+catalogs requires the 
+activation of the 
+matching feature 
+preview.
+See the documentation 
+at https://docs.gradle.
+org/7.3.1/userguide/pla
+tforms.html#sub:central
+-declaration-of-depende
+ncies
+	at org.gradle.internal
+.management.DefaultVers
+ionCatalogBuilderContai
+ner.create(DefaultVersi
+onCatalogBuilderContain
+er.java:85)
+	at org.gradle.internal
+.management.DefaultVers
+ionCatalogBuilderContai
+ner.create(DefaultVersi
+onCatalogBuilderContain
+er.java:46)
+	at org.gradle.api.inte
+rnal.AbstractNamedDomai
+nObjectContainer.create
+(AbstractNamedDomainObj
+ectContainer.java:56)
+	at org.gradle.configur
+ation.BuildTreePreparin
+gProjectsPreparer.lambd
+a$generateDependenciesA
+ccessorsAndAssignPlugin
+Versions$0(BuildTreePre
+paringProjectsPreparer.
+java:82)
+	at org.gradle.internal
+.management.DefaultDepe
+ndencyResolutionManagem
+ent.versionCatalogs(Def
+aultDependencyResolutio
+nManagement.java:134)
+	at org.gradle.configur
+ation.BuildTreePreparin
+gProjectsPreparer.gener
+ateDependenciesAccessor
+sAndAssignPluginVersion
+s(BuildTreePreparingPro
+jectsPreparer.java:79)
+	at org.gradle.configur
+ation.BuildTreePreparin
+gProjectsPreparer.prepa
+reProjects(BuildTreePre
+paringProjectsPreparer.
+java:54)
+	at org.gradle.configur
+ation.BuildOperationFir
+ingProjectsPreparer$Con
+figureBuild.run(BuildOp
+erationFiringProjectsPr
+eparer.java:52)
+	at org.gradle.internal
+.operations.DefaultBuil
+dOperationRunner$1.exec
+ute(DefaultBuildOperati
+onRunner.java:29)
+	at org.gradle.internal
+.operations.DefaultBuil
+dOperationRunner$1.exec
+ute(DefaultBuildOperati
+onRunner.java:26)
+	at org.gradle.internal
+.operations.DefaultBuil
+dOperationRunner$2.exec
+ute(DefaultBuildOperati
+onRunner.java:66)
+	at org.gradle.internal
+.operations.DefaultBuil
+dOperationRunner$2.exec
+ute(DefaultBuildOperati
+onRunner.java:59)
+	at org.gradle.internal
+.operations.DefaultBuil
+dOperationRunner.execut
+e(DefaultBuildOperation
+Runner.java:157)
+	at org.gradle.internal
+.operations.DefaultBuil
+dOperationRunner.execut
+e(DefaultBuildOperation
+Runner.java:59)
+	at org.gradle.internal
+.operations.DefaultBuil
+dOperationRunner.run(De
+faultBuildOperationRunn
+er.java:47)
+	at org.gradle.internal
+.operations.DefaultBuil
+dOperationExecutor.run(
+DefaultBuildOperationEx
+ecutor.java:68)
+	at org.gradle.configur
+ation.BuildOperationFir
+ingProjectsPreparer.pre
+pareProjects(BuildOpera
+tionFiringProjectsPrepa
+rer.java:40)
+	at org.gradle.initiali
+zation.VintageBuildMode
+lController.lambda$prep
+areProjects$1(VintageBu
+ildModelController.java
+:93)
+	at org.gradle.internal
+.build.StateTransitionC
+ontroller.lambda$doTran
+sition$1(StateTransitio
+nController.java:222)
+	at org.gradle.internal
+.build.StateTransitionC
+ontroller.doTransition(
+StateTransitionControll
+er.java:243)
+	at org.gradle.internal
+.build.StateTransitionC
+ontroller.doTransition(
+StateTransitionControll
+er.java:221)
+	at org.gradle.internal
+.build.StateTransitionC
+ontroller.transitionIfN
+otPreviously(StateTrans
+itionController.java:19
+0)
+	at org.gradle.initiali
+zation.VintageBuildMode
+lController.prepareProj
+ects(VintageBuildModelC
+ontroller.java:93)
+	at org.gradle.initiali
+zation.VintageBuildMode
+lController.doBuildStag
+es(VintageBuildModelCon
+troller.java:77)
+	at org.gradle.initiali
+zation.VintageBuildMode
+lController.prepareToSc
+heduleTasks(VintageBuil
+dModelController.java:6
+4)
+	at org.gradle.internal
+.build.DefaultBuildLife
+cycleController.lambda$
+prepareToScheduleTasks$
+0(DefaultBuildLifecycle
+Controller.java:105)
+	at org.gradle.internal
+.build.StateTransitionC
+ontroller.lambda$doTran
+sition$1(StateTransitio
+nController.java:222)
+	at org.gradle.internal
+.build.StateTransitionC
+ontroller.doTransition(
+StateTransitionControll
+er.java:243)
+	at org.gradle.internal
+.build.StateTransitionC
+ontroller.doTransition(
+StateTransitionControll
+er.java:221)
+	at org.gradle.internal
+.build.StateTransitionC
+ontroller.maybeTransiti
+on(StateTransitionContr
+oller.java:174)
+	at org.gradle.internal
+.build.DefaultBuildLife
+cycleController.prepare
+ToScheduleTasks(Default
+BuildLifecycleControlle
+r.java:103)
+	at org.gradle.internal
+.buildtree.DefaultBuild
+TreeWorkPreparer.schedu
+leRequestedTasks(Defaul
+tBuildTreeWorkPreparer.
+java:33)
+	at org.gradle.internal
+.buildtree.DefaultBuild
+TreeLifecycleController
+.lambda$doScheduleAndRu
+nTasks$2(DefaultBuildTr
+eeLifecycleController.j
+ava:86)
+	at org.gradle.composit
+e.internal.DefaultInclu
+dedBuildTaskGraph.withN
+ewTaskGraph(DefaultIncl
+udedBuildTaskGraph.java
+:94)
+	at org.gradle.internal
+.buildtree.DefaultBuild
+TreeLifecycleController
+.doScheduleAndRunTasks(
+DefaultBuildTreeLifecyc
+leController.java:85)
+	at org.gradle.internal
+.buildtree.DefaultBuild
+TreeLifecycleController
+.lambda$runBuild$4(Defa
+ultBuildTreeLifecycleCo
+ntroller.java:103)
+	at org.gradle.internal
+.build.StateTransitionC
+ontroller.lambda$transi
+tion$0(StateTransitionC
+ontroller.java:145)
+	at org.gradle.internal
+.build.StateTransitionC
+ontroller.doTransition(
+StateTransitionControll
+er.java:243)
+	at org.gradle.internal
+.build.StateTransitionC
+ontroller.transition(St
+ateTransitionController
+.java:145)
+	at org.gradle.internal
+.buildtree.DefaultBuild
+TreeLifecycleController
+.runBuild(DefaultBuildT
+reeLifecycleController.
+java:100)
+	at org.gradle.internal
+.buildtree.DefaultBuild
+TreeLifecycleController
+.scheduleAndRunTasks(De
+faultBuildTreeLifecycle
+Controller.java:66)
+	at org.gradle.tooling.
+internal.provider.Execu
+teBuildActionRunner.run
+(ExecuteBuildActionRunn
+er.java:31)
+	at org.gradle.launcher
+.exec.ChainingBuildActi
+onRunner.run(ChainingBu
+ildActionRunner.java:35
+)
+	at org.gradle.internal
+.buildtree.ProblemRepor
+tingBuildActionRunner.r
+un(ProblemReportingBuil
+dActionRunner.java:49)
+	at org.gradle.launcher
+.exec.BuildOutcomeRepor
+tingBuildActionRunner.r
+un(BuildOutcomeReportin
+gBuildActionRunner.java
+:69)
+	at org.gradle.tooling.
+internal.provider.FileS
+ystemWatchingBuildActio
+nRunner.run(FileSystemW
+atchingBuildActionRunne
+r.java:114)
+	at org.gradle.launcher
+.exec.BuildCompletionNo
+tifyingBuildActionRunne
+r.run(BuildCompletionNo
+tifyingBuildActionRunne
+r.java:41)
+	at org.gradle.launcher
+.exec.RootBuildLifecycl
+eBuildActionExecutor.la
+mbda$execute$0(RootBuil
+dLifecycleBuildActionEx
+ecutor.java:40)
+	at org.gradle.composit
+e.internal.DefaultRootB
+uildState.run(DefaultRo
+otBuildState.java:155)
+	at org.gradle.launcher
+.exec.RootBuildLifecycl
+eBuildActionExecutor.ex
+ecute(RootBuildLifecycl
+eBuildActionExecutor.ja
+va:40)
+	at org.gradle.internal
+.buildtree.DefaultBuild
+TreeContext.execute(Def
+aultBuildTreeContext.ja
+va:40)
+	at org.gradle.launcher
+.exec.BuildTreeLifecycl
+eBuildActionExecutor.la
+mbda$execute$0(BuildTre
+eLifecycleBuildActionEx
+ecutor.java:65)
+	at org.gradle.internal
+.buildtree.BuildTreeSta
+te.run(BuildTreeState.j
+ava:53)
+	at org.gradle.launcher
+.exec.BuildTreeLifecycl
+eBuildActionExecutor.ex
+ecute(BuildTreeLifecycl
+eBuildActionExecutor.ja
+va:65)
+	at org.gradle.launcher
+.exec.RunAsBuildOperati
+onBuildActionExecutor$3
+.call(RunAsBuildOperati
+onBuildActionExecutor.j
+ava:61)
+	at org.gradle.launcher
+.exec.RunAsBuildOperati
+onBuildActionExecutor$3
+.call(RunAsBuildOperati
+onBuildActionExecutor.j
+ava:57)
+	at org.gradle.internal
+.operations.DefaultBuil
+dOperationRunner$Callab
+leBuildOperationWorker.
+execute(DefaultBuildOpe
+rationRunner.java:204)
+	at org.gradle.internal
+.operations.DefaultBuil
+dOperationRunner$Callab
+leBuildOperationWorker.
+execute(DefaultBuildOpe
+rationRunner.java:199)
+	at org.gradle.internal
+.operations.DefaultBuil
+dOperationRunner$2.exec
+ute(DefaultBuildOperati
+onRunner.java:66)
+	at org.gradle.internal
+.operations.DefaultBuil
+dOperationRunner$2.exec
+ute(DefaultBuildOperati
+onRunner.java:59)
+	at org.gradle.internal
+.operations.DefaultBuil
+dOperationRunner.execut
+e(DefaultBuildOperation
+Runner.java:157)
+	at org.gradle.internal
+.operations.DefaultBuil
+dOperationRunner.execut
+e(DefaultBuildOperation
+Runner.java:59)
+	at org.gradle.internal
+.operations.DefaultBuil
+dOperationRunner.call(D
+efaultBuildOperationRun
+ner.java:53)
+	at org.gradle.internal
+.operations.DefaultBuil
+dOperationExecutor.call
+(DefaultBuildOperationE
+xecutor.java:73)
+	at org.gradle.launcher
+.exec.RunAsBuildOperati
+onBuildActionExecutor.e
+xecute(RunAsBuildOperat
+ionBuildActionExecutor.
+java:57)
+	at org.gradle.launcher
+.exec.RunAsWorkerThread
+BuildActionExecutor.lam
+bda$execute$0(RunAsWork
+erThreadBuildActionExec
+utor.java:38)
+	at org.gradle.internal
+.work.DefaultWorkerLeas
+eService.withLocks(Defa
+ultWorkerLeaseService.j
+ava:211)
+	at org.gradle.launcher
+.exec.RunAsWorkerThread
+BuildActionExecutor.exe
+cute(RunAsWorkerThreadB
+uildActionExecutor.java
+:38)
+	at org.gradle.tooling.
+internal.provider.Conti
+nuousBuildActionExecuto
+r.execute(ContinuousBui
+ldActionExecutor.java:1
+03)
+	at org.gradle.tooling.
+internal.provider.Subsc
+ribableBuildActionExecu
+tor.execute(Subscribabl
+eBuildActionExecutor.ja
+va:64)
+	at org.gradle.internal
+.session.DefaultBuildSe
+ssionContext.execute(De
+faultBuildSessionContex
+t.java:46)
+	at org.gradle.tooling.
+internal.provider.Build
+SessionLifecycleBuildAc
+tionExecuter$ActionImpl
+.apply(BuildSessionLife
+cycleBuildActionExecute
+r.java:100)
+	at org.gradle.tooling.
+internal.provider.Build
+SessionLifecycleBuildAc
+tionExecuter$ActionImpl
+.apply(BuildSessionLife
+cycleBuildActionExecute
+r.java:88)
+	at org.gradle.internal
+.session.BuildSessionSt
+ate.run(BuildSessionSta
+te.java:69)
+	at org.gradle.tooling.
+internal.provider.Build
+SessionLifecycleBuildAc
+tionExecuter.execute(Bu
+ildSessionLifecycleBuil
+dActionExecuter.java:62
+)
+	at org.gradle.tooling.
+internal.provider.Build
+SessionLifecycleBuildAc
+tionExecuter.execute(Bu
+ildSessionLifecycleBuil
+dActionExecuter.java:41
+)
+	at org.gradle.tooling.
+internal.provider.Gradl
+eThreadBuildActionExecu
+ter.execute(GradleThrea
+dBuildActionExecuter.ja
+va:36)
+	at org.gradle.tooling.
+internal.provider.Gradl
+eThreadBuildActionExecu
+ter.execute(GradleThrea
+dBuildActionExecuter.ja
+va:25)
+	at org.gradle.tooling.
+internal.provider.Start
+ParamsValidatingActionE
+xecuter.execute(StartPa
+ramsValidatingActionExe
+cuter.java:63)
+	at org.gradle.tooling.
+internal.provider.Start
+ParamsValidatingActionE
+xecuter.execute(StartPa
+ramsValidatingActionExe
+cuter.java:31)
+	at org.gradle.tooling.
+internal.provider.Sessi
+onFailureReportingActio
+nExecuter.execute(Sessi
+onFailureReportingActio
+nExecuter.java:58)
+	at org.gradle.tooling.
+internal.provider.Sessi
+onFailureReportingActio
+nExecuter.execute(Sessi
+onFailureReportingActio
+nExecuter.java:42)
+	at org.gradle.tooling.
+internal.provider.Setup
+LoggingActionExecuter.e
+xecute(SetupLoggingActi
+onExecuter.java:47)
+	at org.gradle.tooling.
+internal.provider.Setup
+LoggingActionExecuter.e
+xecute(SetupLoggingActi
+onExecuter.java:31)
+	at org.gradle.launcher
+.daemon.server.exec.Exe
+cuteBuild.doBuild(Execu
+teBuild.java:65)
+	at org.gradle.launcher
+.daemon.server.exec.Bui
+ldCommandOnly.execute(B
+uildCommandOnly.java:37
+)
+	at org.gradle.launcher
+.daemon.server.api.Daem
+onCommandExecution.proc
+eed(DaemonCommandExecut
+ion.java:104)
+	at org.gradle.launcher
+.daemon.server.exec.Wat
+chForDisconnection.exec
+ute(WatchForDisconnecti
+on.java:39)
+	at org.gradle.launcher
+.daemon.server.api.Daem
+onCommandExecution.proc
+eed(DaemonCommandExecut
+ion.java:104)
+	at org.gradle.launcher
+.daemon.server.exec.Res
+etDeprecationLogger.exe
+cute(ResetDeprecationLo
+gger.java:29)
+	at org.gradle.launcher
+.daemon.server.api.Daem
+onCommandExecution.proc
+eed(DaemonCommandExecut
+ion.java:104)
+	at org.gradle.launcher
+.daemon.server.exec.Req
+uestStopIfSingleUsedDae
+mon.execute(RequestStop
+IfSingleUsedDaemon.java
+:35)
+	at org.gradle.launcher
+.daemon.server.api.Daem
+onCommandExecution.proc
+eed(DaemonCommandExecut
+ion.java:104)
+	at org.gradle.launcher
+.daemon.server.exec.For
+wardClientInput$2.creat
+e(ForwardClientInput.ja
+va:78)
+	at org.gradle.launcher
+.daemon.server.exec.For
+wardClientInput$2.creat
+e(ForwardClientInput.ja
+va:75)
+	at org.gradle.util.int
+ernal.Swapper.swap(Swap
+per.java:38)
+	at org.gradle.launcher
+.daemon.server.exec.For
+wardClientInput.execute
+(ForwardClientInput.jav
+a:75)
+	at org.gradle.launcher
+.daemon.server.api.Daem
+onCommandExecution.proc
+eed(DaemonCommandExecut
+ion.java:104)
+	at org.gradle.launcher
+.daemon.server.exec.Log
+AndCheckHealth.execute(
+LogAndCheckHealth.java:
+50)
+	at org.gradle.launcher
+.daemon.server.api.Daem
+onCommandExecution.proc
+eed(DaemonCommandExecut
+ion.java:104)
+	at org.gradle.launcher
+.daemon.server.exec.Log
+ToClient.doBuild(LogToC
+lient.java:63)
+	at org.gradle.launcher
+.daemon.server.exec.Bui
+ldCommandOnly.execute(B
+uildCommandOnly.java:37
+)
+	at org.gradle.launcher
+.daemon.server.api.Daem
+onCommandExecution.proc
+eed(DaemonCommandExecut
+ion.java:104)
+	at org.gradle.launcher
+.daemon.server.exec.Est
+ablishBuildEnvironment.
+doBuild(EstablishBuildE
+nvironment.java:84)
+	at org.gradle.launcher
+.daemon.server.exec.Bui
+ldCommandOnly.execute(B
+uildCommandOnly.java:37
+)
+	at org.gradle.launcher
+.daemon.server.api.Daem
+onCommandExecution.proc
+eed(DaemonCommandExecut
+ion.java:104)
+	at org.gradle.launcher
+.daemon.server.exec.Sta
+rtBuildOrRespondWithBus
+y$1.run(StartBuildOrRes
+pondWithBusy.java:52)
+	at org.gradle.launcher
+.daemon.server.DaemonSt
+ateCoordinator$1.run(Da
+emonStateCoordinator.ja
+va:297)
+	at org.gradle.internal
+.concurrent.ExecutorPol
+icy$CatchAndRecordFailu
+res.onExecute(ExecutorP
+olicy.java:64)
+	at org.gradle.internal
+.concurrent.ManagedExec
+utorImpl$1.run(ManagedE
+xecutorImpl.java:48)
+	at org.gradle.internal
+.concurrent.ThreadFacto
+ryImpl$ManagedThreadRun
+nable.run(ThreadFactory
+Impl.java:61)
+
+
+* Get more help at 
+https://help.gradle.org
+
+BUILD FAILED in 2s
