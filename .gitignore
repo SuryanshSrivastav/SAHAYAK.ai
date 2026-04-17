@@ -1,0 +1,7 @@
+mindguard/venv/
+*.pyc
+__pycache__/
+venv/
+*.log
+*.tmp
+*.bak
