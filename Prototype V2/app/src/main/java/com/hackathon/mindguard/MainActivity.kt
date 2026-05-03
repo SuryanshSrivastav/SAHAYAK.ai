@@ -29,6 +29,8 @@ import android.widget.Button
 import android.widget.ImageButton
 import android.widget.ProgressBar
 import android.widget.Toast
+import androidx.core.content.ContextCompat
+import androidx.core.view.ViewCompat
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
@@ -214,6 +216,7 @@ class MainActivity : AppCompatActivity() {
         val features = latestFeatures ?: return
         
         val tvScreenTime = findViewById<TextView>(R.id.tv_screen_time_val)
+        val tvScreenTimeLabel = findViewById<TextView>(R.id.tv_screen_time_label)
         val tvUnlocks = findViewById<TextView>(R.id.tv_unlocks_val)
         val tvCalls = findViewById<TextView>(R.id.tv_calls_val)
         val tvSleep = findViewById<TextView>(R.id.tv_sleep_val)
@@ -222,9 +225,20 @@ class MainActivity : AppCompatActivity() {
         if (tvScreenTime == null) return // Ensure fragments/IDs exist
         
         // Convert screen time (mins) to h & m
-        val screenH = features.totalScreenTimeMins.toInt() / 60
-        val screenM = features.totalScreenTimeMins.toInt() % 60
+        val totalMins = features.totalScreenTimeMins.coerceAtLeast(0f)
+        val screenH = (totalMins / 60f).toInt()
+        val screenM = (totalMins.toInt() % 60)
         tvScreenTime.text = "${screenH}h ${screenM}m"
+
+        // Screen Time Today classification (hours-based, from minutes)
+        val screenTimeHours = totalMins / 60f
+        val label = when {
+            screenTimeHours > 8f -> "Above Average"
+            screenTimeHours > 3f -> "Average"
+            else -> "Below Average"
+        }
+        tvScreenTimeLabel?.text = label.uppercase()
+        applyScreenTimeLabelStyle(tvScreenTimeLabel, label)
         
         tvUnlocks.text = "${features.numUnlocks.toInt()}"
         
@@ -236,6 +250,17 @@ class MainActivity : AppCompatActivity() {
         tvSleep.text = "${sleepH}h ${sleepM}m"
         
         tvLateNight.text = "${features.lateNightUsageMins.toInt()} min"
+    }
+
+    private fun applyScreenTimeLabelStyle(tv: TextView?, label: String) {
+        if (tv == null) return
+        val (bgColor, textColor) = when (label) {
+            "Below Average" -> Pair(R.color.tag_light_green, R.color.tag_text_green)
+            "Average" -> Pair(R.color.tag_light_amber, R.color.tag_text_amber)
+            else -> Pair(R.color.tag_light_red, R.color.tag_text_red)
+        }
+        ViewCompat.setBackgroundTintList(tv, ContextCompat.getColorStateList(this, bgColor))
+        tv.setTextColor(ContextCompat.getColor(this, textColor))
     }
 
     private fun updateStressUI() {

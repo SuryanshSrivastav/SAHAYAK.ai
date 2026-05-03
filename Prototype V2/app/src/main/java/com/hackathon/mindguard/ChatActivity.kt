@@ -3,13 +3,16 @@ package com.hackathon.mindguard
 import android.os.Bundle
 import android.view.Gravity
 import android.view.View
-import android.widget.Button
 import android.widget.EditText
+import android.widget.ImageButton
+import android.widget.ImageView
 import android.widget.LinearLayout
 import android.widget.ScrollView
 import android.widget.TextView
 import androidx.appcompat.app.AppCompatActivity
+import androidx.core.content.ContextCompat
 import androidx.lifecycle.lifecycleScope
+import kotlinx.coroutines.delay
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
@@ -19,11 +22,28 @@ class ChatActivity : AppCompatActivity() {
     private lateinit var messagesContainer: LinearLayout
     private lateinit var scrollView: ScrollView
     private lateinit var inputBox: EditText
-    private lateinit var sendButton: Button
+    private lateinit var sendButton: ImageButton
     private lateinit var chatbotClient: MentalHealthChatbotClient
     private lateinit var criticalSupportCard: TextView
     private lateinit var dataCollector: UsageDataCollector
     private lateinit var stressPredictor: StressPredictor
+    private lateinit var typingIndicatorContainer: LinearLayout
+    private lateinit var typingIndicatorText: TextView
+
+    private val typingFrames = listOf(
+        "Assistant is typing.",
+        "Assistant is typing..",
+        "Assistant is typing..."
+    )
+    private var typingFrameIndex = 0
+    private val typingRunnable = object : Runnable {
+        override fun run() {
+            if (!::typingIndicatorText.isInitialized) return
+            typingIndicatorText.text = typingFrames[typingFrameIndex % typingFrames.size]
+            typingFrameIndex = (typingFrameIndex + 1) % typingFrames.size
+            typingIndicatorText.postDelayed(this, 350L)
+        }
+    }
 
     private var screenTime: Float = 0f
     private var unlocks: Float = 0f
@@ -40,6 +60,8 @@ class ChatActivity : AppCompatActivity() {
         inputBox = findViewById(R.id.et_chat_input)
         sendButton = findViewById(R.id.btn_chat_send)
         criticalSupportCard = findViewById(R.id.tv_critical_support)
+        typingIndicatorContainer = findViewById(R.id.ll_typing_indicator)
+        typingIndicatorText = findViewById(R.id.tv_typing_indicator)
 
         chatbotClient = MentalHealthChatbotClient(BuildConfig.GROQ_API_KEY)
         dataCollector = UsageDataCollector(applicationContext)
@@ -79,7 +101,7 @@ class ChatActivity : AppCompatActivity() {
 
     private fun sendUserMessage(userMessage: String) {
         sendButton.isEnabled = false
-        addMessage("Assistant", "Thinking...", false)
+        showTypingIndicator(true)
 
         refreshLiveContext(
             onReady = { context ->
@@ -91,8 +113,9 @@ class ChatActivity : AppCompatActivity() {
                 chatbotClient.sendMessageAsync(
                     messages = messages,
                     onSuccess = { response ->
-                        runOnUiThread {
-                            removeLastMessageIfThinking()
+                        lifecycleScope.launch(Dispatchers.Main) {
+                            showTypingIndicator(false)
+                            delay(pickHumanDelayMs())
                             addMessage("Assistant", response, false)
                             ChatManager.addMessage(role = "assistant", content = response)
                             sendButton.isEnabled = true
@@ -100,7 +123,7 @@ class ChatActivity : AppCompatActivity() {
                     },
                     onError = { error ->
                         runOnUiThread {
-                            removeLastMessageIfThinking()
+                            showTypingIndicator(false)
                             addMessage("Assistant", "Could not get response: ${error.message ?: "Unknown error"}", false)
                             sendButton.isEnabled = true
                         }
@@ -109,7 +132,7 @@ class ChatActivity : AppCompatActivity() {
             },
             onError = { error ->
                 runOnUiThread {
-                    removeLastMessageIfThinking()
+                    showTypingIndicator(false)
                     addMessage("Assistant", "Could not refresh context: ${error.message ?: "Unknown error"}", false)
                     sendButton.isEnabled = true
                 }
@@ -118,35 +141,53 @@ class ChatActivity : AppCompatActivity() {
     }
 
     private fun addMessage(sender: String, message: String, isUser: Boolean) {
-        val textView = TextView(this).apply {
-            text = message
-            textSize = 15f
-            setTextColor(if (isUser) 0xFFFFFFFF.toInt() else 0xFF2C3E50.toInt())
-            setBackgroundResource(if (isUser) R.drawable.bg_chat_user else R.drawable.bg_chat_bot)
-            setPadding(40, 24, 40, 24)
-            val lp = LinearLayout.LayoutParams(
-                LinearLayout.LayoutParams.WRAP_CONTENT,
-                LinearLayout.LayoutParams.WRAP_CONTENT
-            ).apply {
-                topMargin = 16
-                gravity = if (isUser) Gravity.END else Gravity.START
-            }
-            layoutParams = lp
-        }
-        messagesContainer.addView(textView)
+        val row = layoutInflater.inflate(R.layout.view_chat_message, messagesContainer, false) as LinearLayout
+        val bubble = row.findViewById<TextView>(R.id.tv_message_bubble)
+        val avatar = row.findViewById<ImageView>(R.id.iv_assistant_avatar)
+
+        row.gravity = if (isUser) Gravity.END else Gravity.START
+        avatar.visibility = if (isUser) View.GONE else View.VISIBLE
+
+        val displayText = if (!isUser) addWarmEmojiIfAppropriate(message) else message
+        bubble.text = displayText
+        bubble.setLineSpacing(0f, 1.15f)
+        bubble.setTextColor(
+            ContextCompat.getColor(
+                this,
+                if (isUser) R.color.chat_user_text else R.color.chat_bot_text
+            )
+        )
+        bubble.setBackgroundResource(if (isUser) R.drawable.bg_chat_user else R.drawable.bg_chat_bot)
+        bubble.maxWidth = (resources.displayMetrics.widthPixels * 0.78f).toInt()
+
+        row.alpha = 0f
+        row.translationY = dpToPx(6f)
+        messagesContainer.addView(row)
+        row.animate()
+            .alpha(1f)
+            .translationY(0f)
+            .setDuration(160L)
+            .start()
+
         scrollView.post { scrollView.fullScroll(ScrollView.FOCUS_DOWN) }
     }
 
-    private fun removeLastMessageIfThinking() {
-        val lastChild = messagesContainer.getChildAt(messagesContainer.childCount - 1) as? TextView
-        if (lastChild?.text?.toString()?.startsWith("Assistant: Thinking...") == true) {
-            messagesContainer.removeView(lastChild)
+    private fun showTypingIndicator(show: Boolean) {
+        if (show) {
+            typingIndicatorContainer.visibility = View.VISIBLE
+            typingFrameIndex = 0
+            typingIndicatorText.removeCallbacks(typingRunnable)
+            typingIndicatorText.post(typingRunnable)
+            scrollView.post { scrollView.fullScroll(ScrollView.FOCUS_DOWN) }
+        } else {
+            typingIndicatorText.removeCallbacks(typingRunnable)
+            typingIndicatorContainer.visibility = View.GONE
         }
     }
 
     private fun requestInitialAssistantMessage() {
         sendButton.isEnabled = false
-        addMessage("Assistant", "Thinking...", false)
+        showTypingIndicator(true)
 
         refreshLiveContext(
             onReady = { context ->
@@ -154,8 +195,9 @@ class ChatActivity : AppCompatActivity() {
                 chatbotClient.sendMessageAsync(
                     prompt = prompt,
                     onSuccess = { response ->
-                        runOnUiThread {
-                            removeLastMessageIfThinking()
+                        lifecycleScope.launch(Dispatchers.Main) {
+                            showTypingIndicator(false)
+                            delay(pickHumanDelayMs())
                             addMessage("Assistant", response, false)
                             ChatManager.addMessage(role = "assistant", content = response)
                             sendButton.isEnabled = true
@@ -163,7 +205,7 @@ class ChatActivity : AppCompatActivity() {
                     },
                     onError = { error ->
                         runOnUiThread {
-                            removeLastMessageIfThinking()
+                            showTypingIndicator(false)
                             addMessage("Assistant", "Could not get response: ${error.message ?: "Unknown error"}", false)
                             sendButton.isEnabled = true
                         }
@@ -172,7 +214,7 @@ class ChatActivity : AppCompatActivity() {
             },
             onError = { error ->
                 runOnUiThread {
-                    removeLastMessageIfThinking()
+                    showTypingIndicator(false)
                     addMessage("Assistant", "Could not refresh context: ${error.message ?: "Unknown error"}", false)
                     sendButton.isEnabled = true
                 }
@@ -228,6 +270,38 @@ class ChatActivity : AppCompatActivity() {
     override fun onDestroy() {
         stressPredictor.close()
         super.onDestroy()
+    }
+
+    private fun pickHumanDelayMs(): Long {
+        // Subtle realism: keep responses feeling human without slowing UX too much.
+        return (300L..800L).random()
+    }
+
+    private fun addWarmEmojiIfAppropriate(text: String): String {
+        val trimmed = text.trimStart()
+        if (trimmed.isEmpty()) return text
+        val lower = trimmed.lowercase()
+        if (lower.startsWith("could not ") || lower.startsWith("error")) return text
+
+        val emoji = when {
+            stressPredictorIsHighStress() -> "🫶"
+            lateNightUsage >= 60f -> "🌙"
+            screenTime >= 240f -> "🌿"
+            else -> "💛"
+        }
+
+        // Avoid stacking emojis if the model already uses one up front.
+        val alreadyHasLeadingEmoji = listOf("🫶", "🌙", "🌿", "💛", "🙂", "🙏").any { trimmed.startsWith(it) }
+        return if (alreadyHasLeadingEmoji) text else "$emoji $text"
+    }
+
+    private fun stressPredictorIsHighStress(): Boolean {
+        // Uses the latest UI-level stress label we already compute in refreshLiveContext.
+        return criticalSupportCard.visibility == View.VISIBLE
+    }
+
+    private fun dpToPx(dp: Float): Float {
+        return dp * resources.displayMetrics.density
     }
 
 }
